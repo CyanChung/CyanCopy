@@ -1,10 +1,10 @@
 # Cyan Copy
 
-[English](README.md) · [更新日志](CHANGELOG.zh-CN.md) · [安全说明](SECURITY.md)
+[双语首页 / Bilingual home](README.md) · [更新日志](CHANGELOG.zh-CN.md) · [安全说明](SECURITY.md)
 
 **从副本开始下一版。** Cyan Copy 为 Premiere Pro 剪辑师复制素材箱及其直属序列，自动递进日期和版号；按 IN/OUT 区间或完整时长刷新序列名称，保留原剪辑。
 
-**1.60.0 · macOS · Premiere Pro 2025+** | [安装](#macos-安装) · [English guide](README.md)
+**1.60.0 · macOS · Premiere Pro 2025+** | [安装](#macos-安装) · [中英对照 / Chinese and English](README.md)
 
 观看视频：[品牌短片（中英双音轨）](docs/Cyan-Copy-品牌短片-中英双语.mp4) · [中英双语图解](docs/images/) · [详细视频教程（中英双音轨）](docs/Cyan-Copy-视频教程-中英双语.mp4)。两支视频中的三枚按钮图标均直接取自当前插件的真实图标。
 
@@ -73,6 +73,6 @@
 
 Cyan Copy 不上传工程数据。打包只向所选目录复制文件；预设路径仅存于本机。
 
-## 许可证
+## 许可 / License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 CyanChung

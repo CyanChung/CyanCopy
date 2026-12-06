@@ -1,67 +1,81 @@
 # Cyan Copy
 
-[中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+从副本开始下一版。Cyan Copy 为 Premiere Pro 剪辑师复制素材箱和序列，按日期编排版本，并用实际时长更新序列名。原剪辑保持不变。
 
-**Sequence versioning for Premiere Pro.** Start the next cut from a copy: keep the original edit intact, advance the date and version, and label sequences by their actual duration.
+Start the next cut from a copy. Cyan Copy duplicates bins and sequences in Premiere Pro, dates each revision, and keeps sequence names in step with their running time. The original edit stays intact.
 
-**为 Premiere Pro 剪辑师做的序列版本工具。** 从副本开始下一版：保留原剪辑，递进日期和版号，按实际时长更新序列名称。
+**v1.60.0 · macOS · Premiere Pro 2025+**
 
-**1.60.0 · macOS · Premiere Pro 2025+** | [安装 / Installation](#install-on-macos) · [中文完整说明](README.zh-CN.md)
+[下载安装包 / Download installer](https://github.com/CyanChung/CyanCopy/releases/download/v1.60.0/Cyan-Copy-1.60.0-macOS.dmg) · [所有版本 / Releases](https://github.com/CyanChung/CyanCopy/releases) · [纯中文说明](README.zh-CN.md) · 更新日志 / Changelog：[中文](CHANGELOG.zh-CN.md) / [English](CHANGELOG.md)
 
-Watch: [product film with selectable Mandarin and English voice-over tracks](docs/Cyan-Copy-品牌短片-中英双语.mp4) · [visual quick-start images](docs/images/) · [detailed bilingual tutorial video](docs/Cyan-Copy-视频教程-中英双语.mp4). The three button icons shown in both videos come directly from the current plugin artwork.
+## 快速上手 / Quick start
 
-The film and quick-start focus on sequence versioning. For Sun’s newer media collection gesture, see **What it does** below.
+| 按钮 / Control | 中文 | English |
+| --- | --- | --- |
+| 星星 C / Star C | 在项目面板选中一个素材箱，单击星星。它会复制素材箱及其直属序列，更新副本名称中的日期和版号；不改原序列、剪辑、效果、轨道或媒体。 | Select one bin in the Project panel and click Star. It clones the bin and its direct sequences, updating dates and versions in the copies’ names. Original sequences, edits, effects, tracks, and media stay untouched. |
+| 月亮 C / Moon C | 选中序列，单击月亮。名称中的时长取自序列入点到出点；未完整设置入点和出点时取整条序列时长。只改名称。 | Select a sequence and click Moon. It updates only the duration label in the name, using the sequence’s In/Out range or the full duration if either point is missing. |
+| 太阳 C / Sun C | 在项目面板选中素材或素材箱，**1 秒内连击三次**太阳，收集原始文件。右击太阳可启用预设目录；未勾选时，每次选择位置。 | Select media or bins in the Project panel and **triple-click Sun within one second** to collect the source files. Right-click Sun to set a saved destination, or leave it unchecked to choose each time. |
+| 主题圆点 / Theme dot | 单击左上角圆点，依次切换 Dark、Light、Darkest。选择保存在本机。 | Click the dot in the upper-left corner to cycle through Dark, Light, and Darkest. Your choice is saved locally. |
 
-## Visual quick start / 图解教程
+单击太阳可播放动画；点太阳后 1 秒内点星星，会显示小篆「星漢燦爛」。
 
-![Cyan Copy three-button overview](docs/images/01-overview.png)
+A single click animates Sun. Click Star within one second of Sun to reveal the seal-script inscription *星漢燦爛*.
 
-![Open Cyan Copy in Premiere Pro](docs/images/02-open-panel.png)
+## 命名规则 / Naming rules
 
-![Moon C duration update](docs/images/03-moon-duration.png)
+| 规则 / Rule | 中文 | English |
+| --- | --- | --- |
+| 日期 / Date | 以本机时间 06:00 为换日界线：00:00 至 06:00 前仍按前一天命名。 | The naming day starts at 06:00 local time. From midnight until then, copies use the previous day’s date. |
+| 版本 / Version | 使用 `MMDD`、`MMDD-2`、`MMDD-3`。版号紧跟日期，保留名称中的其他文字，不叠加成 `0812-2-3`。只在同一父级、同一完整名称系列内查找版本，不跨目录。 | Versions follow the date: `MMDD`, `MMDD-2`, `MMDD-3`. Other text is preserved; suffixes never stack. Version lookup is limited to the matching full-name series in sibling bins under the same parent. |
+| 时长 / Duration | 不足 1 分钟写作 `53s` 或 `53s12f`；满 1 分钟写作 `1m00s`、`1m01s01f` 或 `2m06s`。分钟后的秒数和非零帧数均补足两位，零帧省略。 | Below a minute: `53s` or `53s12f`. From one minute: `1m00s`, `1m01s01f`, or `2m06s`. Seconds after minutes and nonzero frames use two digits; zero frames are omitted. |
 
-![Star C date-clone workflow](docs/images/04-star-clone.png)
+## 素材收集范围 / What Sun collects
 
-![Cyan Copy safety rules](docs/images/05-safety.png)
+- **选区 / Selection** — 递归收集所选素材箱中的原始文件，不追踪序列引用，也不生成工程。 / Sun collects original files recursively from selected bins. It does not follow sequence dependencies or create a project copy.
+- **同名文件 / File names** — 每次新建打包目录。同一路径只复制一次；不同路径的同名文件分放在 `Media`、`Media-2` 等目录，不改名、不覆盖。 / Each run creates a new package. The same source path is copied once; files with matching names go into separate media folders without renaming or overwriting.
+- **限制 / Limits** — 不转码、不重链接，也不额外复制代理、预览或旁车文件。遇到离线素材、合并或多机位素材、识别出的卡式媒体或有歧义的编号静帧会停止。 / Sun does not transcode, relink, or include proxies, previews, or sidecars. It stops on offline or unsupported sources, including merged or multicam items, recognized card media, and ambiguous numbered stills.
+- **未完成 / Interrupted copies** — 中断的包带有 `INCOMPLETE.txt`，请勿作为成品交付。 / A package marked `INCOMPLETE.txt` is incomplete; do not deliver it as a finished collection.
 
-## What it does
+## 安装与升级 / Install and upgrade
 
-- **Moon C** — updates the duration label in selected sequence names from the active IN/OUT range, or the complete sequence duration when there is no complete range.
-- **Star C** — clones one selected bin and its direct sequences, then updates the valid `MMDD` date in the copied bin and sequence names. Media, clips, effects, tracks, and original sequences are not changed.
-- **Sun C** — click to animate; triple-click within one second to collect original media from selected Project panel items and bins. Right-click Sun to choose and enable a saved destination. With the checkbox off, the folder picker opens each time. Sun followed by Star still plays the seal-script easter egg.
+**环境 / Requirements:** Adobe Premiere Pro 2025+ (25.x+) · macOS 13+（DMG 安装器 / DMG installer）· CEP / ExtendScript（非 UXP / not UXP）。
 
-Collection recurses into selected bins, not sequence dependencies. Each run creates a fresh folder; repeated source paths are deduplicated and filename collisions use separate media folders without renaming files. No project copy, transcode, relink, proxies, previews or sidecars. Offline or unsupported sources (including ambiguous numbered stills and recognized card media) stop the operation. An interrupted copy leaves an incomplete package with an `INCOMPLETE.txt` marker.
-- **Theme dot** — cycles Dark, Light, and Darkest panel backgrounds and stores the choice locally.
+1. 下载 [macOS 安装包 / macOS installer](https://github.com/CyanChung/CyanCopy/releases/download/v1.60.0/Cyan-Copy-1.60.0-macOS.dmg)。 / Download the linked DMG.
+2. 打开 DMG，运行 **Install Cyan Copy**。 / Open the DMG and run **Install Cyan Copy**.
+3. 重启 Premiere Pro，在 **窗口 → 扩展（旧版）→ Cyan Copy** 打开面板。 / Restart Premiere Pro and open **Window → Extensions (Legacy) → Cyan Copy**.
 
-Date and version rules:
+**升级 / Upgrade** — DMG 会核验并备份旧插件至 `~/Library/Application Support/Cyan Copy/Backups/`。遇到无管理标记的手动安装会停止，不移动旧目录。插件标识变更后，可能需重新打开面板并选择主题或打包目录。
 
-- Valid forms are `MMDD`, `MMDD-2`, `MMDD-3`, and so on. A version always follows the date; chained forms such as `0812-2-3` are never created.
-- Between 00:00 and 05:59:59, the previous calendar date is used. From 06:00 onward, the current date is used.
-- Version lookup is limited to sibling bins in the same complete name series. Unrelated parent folders or bins are not scanned.
+The installer verifies a managed previous installation and backs it up outside Premiere’s extensions folder at the path above. It stops rather than moving an unmarked manual installation. After the ID change you may need to reopen the panel and reselect your theme or collection folder.
 
-Duration rules:
+**卸载 / Uninstall** — 运行 DMG 中的 **Uninstall Cyan Copy**。它会核对目录名、管理标记、插件 ID 与面板 ID，只把 Cyan Copy 移入废纸篓，不扫描或删除其他扩展。
 
-- Under 60 seconds: `53s` or `53s12f`.
-- From one minute: `1m01s`, `1m01s01f`, `2m06s`.
-- A one-digit frame count and a one-digit second count after minutes are zero-padded; `f` is omitted when frames are zero.
+Run **Uninstall Cyan Copy** from the DMG. It checks the folder name, management marker, bundle ID, and panel ID before moving only Cyan Copy to Trash. It does not scan or remove other extensions.
 
-## Requirements
+## 图解与视频 / Guides and videos
 
-- Adobe Premiere Pro 2025 or later (25.x+)
-- macOS 13 or later for the included installer DMG
-- CEP / ExtendScript; Cyan Copy does not use UXP
+[品牌短片 / Product film](docs/Cyan-Copy-品牌短片-中英双语.mp4) · [视频教程 / Video tutorial](docs/Cyan-Copy-视频教程-中英双语.mp4) · [全部图解 / All visual guides](docs/images/)
 
-## Install on macOS
+两支视频均可切换普通话与英语解说，使用插件的实际按钮图标。图解与视频演示序列版本管理；新版太阳的三击打包操作见上方「快速上手」。
 
-1. Download `Cyan-Copy-1.60.0-macOS.dmg` from Releases.
-2. Open the image and run **Install Cyan Copy**.
-3. Restart Premiere Pro, then open **Window → Extensions (Legacy) → Cyan Copy**.
+Both videos include selectable Mandarin and English narration and show the actual panel icons. The guides cover sequence versioning; see **Quick start** above for Sun’s triple-click collection gesture.
 
-The installer only updates Cyan Copy. The included uninstaller verifies the folder name, its management marker, bundle ID, and panel ID before moving only Cyan Copy to Trash. It never scans or removes other Adobe extensions.
+![三个按钮概览 / Three-button overview](docs/images/01-overview.png)
 
-To upgrade, use the DMG installer. It verifies the old plugin and moves it intact to `~/Library/Application Support/Cyan Copy/Backups/`, outside Premiere’s extensions folder. An unmarked manual installation is left untouched and the upgrade stops. You may need to reopen the panel and reselect its theme or collection destination after the ID change.
+<details>
+<summary>展开其余四张图解 / Show the four step-by-step guides</summary>
 
-## Build from source
+![打开面板 / Open the panel](docs/images/02-open-panel.png)
+
+![月亮：更新时长 / Moon: update the duration](docs/images/03-moon-duration.png)
+
+![星星：复制版本 / Star: clone a version](docs/images/04-star-clone.png)
+
+![安全规则 / Safety rules](docs/images/05-safety.png)
+
+</details>
+
+## 从源码构建 / Build from source
 
 ```zsh
 ./scripts/verify.sh
@@ -69,12 +83,18 @@ To upgrade, use the DMG installer. It verifies the old plugin and moves it intac
 ./scripts/build-dmg.sh
 ```
 
-`package.sh` creates the CEP ZIP; `build-dmg.sh` creates the installer image. The current extension folder and bundle ID are both `com.cyan.copy`.
+以上命令依次校验源码、打包 CEP ZIP、生成 macOS 安装镜像。扩展目录名和插件 ID 均为 `com.cyan.copy`。
 
-## Privacy
+These commands verify the source, package the CEP ZIP, and build the macOS installer image. The extension directory and bundle ID are both `com.cyan.copy`.
 
-Cyan Copy does not upload project data. Media collection writes copies only to the chosen destination; the optional destination preference is stored locally.
+## 隐私与安全 / Privacy and security
 
-## License
+Cyan Copy 不上传工程数据。打包时只向指定目录复制文件；预设路径仅保存在本机。
 
-[MIT](LICENSE)
+Cyan Copy does not upload project data. It copies media only to your chosen destination and stores the optional folder preference locally.
+
+[安全问题反馈 / Report a security issue](SECURITY.md)
+
+## 许可 / License
+
+[MIT](LICENSE) © 2026 CyanChung
