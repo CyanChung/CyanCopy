@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyan Copy</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/CSInterface.js"></script>
+  <script defer src="js/collect-panel.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <main id="tool-group" class="tool-group" aria-label="Cyan Copy sequence tools">
+    <button id="duration" class="tool-button duration-tool" type="button" title="按 IN/OUT 或序列总时长更新名称中的时长" aria-label="更新序列名称中的时长">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="c-light-duration" x1="0" y1="0" x2="1" y2="1">
+            <stop class="c-start" offset="0"/>
+            <stop class="c-end" offset="1"/>
+          </linearGradient>
+        </defs>
+        <path class="c-shadow" d="M46 17A21 21 0 1 0 46 47"/>
+        <path class="c-mark" d="M44 15A22 22 0 1 0 44 49"/>
+        <path class="c-shine" d="M20 20c7-7 16-8 23-4"/>
+        <circle class="moon-halo moon-halo-one" cx="53" cy="17" r="5.8"/>
+        <circle class="moon-halo moon-halo-two" cx="53" cy="17" r="5.8"/>
+        <path class="moon" d="M53.5 8.5a9 9 0 1 0 6.2 15.5 8.2 8.2 0 0 1-6.2-15.5z"/>
+      </svg>
+    </button>
+
+    <button id="clone" class="tool-button date-tool" type="button" title="复制所选素材箱及其中的序列，并更新日期" aria-label="复制并更新日期">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="c-light-date" x1="0" y1="0" x2="1" y2="1">
+            <stop class="c-start" offset="0"/>
+            <stop class="c-end" offset="1"/>
+          </linearGradient>
+        </defs>
+        <path class="c-shadow" d="M46 17A21 21 0 1 0 46 47"/>
+        <path class="c-mark" d="M44 15A22 22 0 1 0 44 49"/>
+        <path class="c-shine" d="M20 20c7-7 16-8 23-4"/>
+        <circle class="star-halo star-halo-one" cx="50" cy="17" r="5.8"/>
+        <circle class="star-halo star-halo-two" cx="50" cy="17" r="5.8"/>
+        <path class="star" d="M50 8l2.2 6.1L58 17l-5.8 2.8L50 26l-2.2-6.2L42 17l5.8-2.9z"/>
+      </svg>
+    </button>
+
+    <button id="sun-play" class="tool-button sun-tool" type="button" title="单击点亮 · 1 秒内三击收集原文件 · 右击设置存放位置" aria-label="太阳：三击打包，右击设置">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="c-light-sun" x1="0" y1="0" x2="1" y2="1">
+            <stop class="c-start" offset="0"/>
+            <stop class="c-end" offset="1"/>
+          </linearGradient>
+        </defs>
+        <path class="c-shadow" d="M46 17A21 21 0 1 0 46 47"/>
+        <path class="c-mark" d="M44 15A22 22 0 1 0 44 49"/>
+        <path class="c-shine" d="M20 20c7-7 16-8 23-4"/>
+        <g transform="translate(51 17)">
+          <g class="sun">
+            <circle class="sun-halo sun-halo-one" r="5.8"/>
+            <circle class="sun-halo sun-halo-two" r="5.8"/>
+            <circle class="sun-core" r="4.6"/>
+            <path class="sun-rays" d="M0-9v2.4M0 6.6V9M-9 0h2.4M6.6 0H9M-6.4-6.4l1.7 1.7M4.7 4.7l1.7 1.7M6.4-6.4L4.7-4.7M-4.7 4.7l-1.7 1.7"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+
+    <div id="seal-easter-egg" class="seal-easter-egg" role="status" aria-live="polite" aria-label="">
+      <!-- Traditional forms are composed as 火+闌, 火+粲, 漢, and 曐, then ordered right to left. -->
+      <img class="seal-inscription stars-inscription" src="icons/easter-stars.png" alt="" aria-hidden="true" />
+      <span id="easter-egg-text" class="sr-only"></span>
+    </div>
+
+    <button id="theme-cycle" class="theme-cycle" type="button" title="底色：Dark · 点击切换" aria-label="当前底色 Dark，点击切换">
+      <span class="theme-cycle-mark" aria-hidden="true"></span>
+    </button>
+  </main>
+  <section id="pack-sheet" role="dialog" aria-label="原文件打包" hidden>
+    <div id="pack-prefs">
+      <label><input id="pack-auto" type="checkbox"> 使用预设目录</label>
+      <button type="button" id="pack-folder" title="选择或更换预设目录">选择目录…</button>
+    </div>
+    <output id="pack-status" aria-live="polite" hidden></output>
+    <button type="button" id="pack-close">完成</button>
+  </section>
+
+</body>
+</html>

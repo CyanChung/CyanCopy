@@ -1,0 +1,17 @@
+.DS_Store
+dist/
+artwork/export/*
+!artwork/export/CClone-C-Moon-4096.png
+!artwork/export/CClone-C-Star-4096.png
+!artwork/export/CClone-C-Sun-4096.png
+artwork/*.zip
+node_modules/
+*.log
+.env*
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+__MACOSX/
+._*
