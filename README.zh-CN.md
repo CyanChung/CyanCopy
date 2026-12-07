@@ -6,7 +6,17 @@
 
 **1.60.0 · macOS · Premiere Pro 2025+** | [安装](#macos-安装) · [中英对照 / Chinese and English](README.md)
 
-观看视频：[品牌短片（中英双音轨）](docs/Cyan-Copy-品牌短片-中英双语.mp4) · [中英双语图解](docs/images/) · [详细视频教程（中英双音轨）](docs/Cyan-Copy-视频教程-中英双语.mp4)。两支视频中的三枚按钮图标均直接取自当前插件的真实图标。
+## 视频教程 · 0:25
+
+https://github.com/user-attachments/assets/e17ca4f6-b89d-4139-8250-a1476b105f18
+
+### 品牌短片 · 0:24
+
+https://github.com/user-attachments/assets/72f32ce7-2c39-44d6-9521-ec1894b27973
+
+点 ▶ 即可播放。两支原片均有普通话和英语解说；若网页播放器不提供音轨切换，可下载 MP4 在本地选择。
+
+下载原片：[视频教程](https://github.com/CyanChung/CyanCopy/raw/refs/heads/main/docs/Cyan-Copy-视频教程-中英双语.mp4) · [品牌短片](https://github.com/CyanChung/CyanCopy/raw/refs/heads/main/docs/Cyan-Copy-品牌短片-中英双语.mp4) · [全部图解](docs/images/)
 
 视频和图解以序列版本管理为主；太阳新增的“三击收集原始素材”见下方「功能」。
 

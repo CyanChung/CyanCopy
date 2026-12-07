@@ -8,6 +8,8 @@ Start the next cut from a copy. Cyan Copy duplicates bins and sequences in Premi
 
 [下载安装包 / Download installer](https://github.com/CyanChung/CyanCopy/releases/download/v1.60.0/Cyan-Copy-1.60.0-macOS.dmg) · [所有版本 / Releases](https://github.com/CyanChung/CyanCopy/releases) · [纯中文说明](README.zh-CN.md) · 更新日志 / Changelog：[中文](CHANGELOG.zh-CN.md) / [English](CHANGELOG.md)
 
+[▶ 观看 25 秒教程 / Watch the 25-second tutorial](#video-tutorial)
+
 ## 快速上手 / Quick start
 
 | 按钮 / Control | 中文 | English |
@@ -54,11 +56,21 @@ Run **Uninstall Cyan Copy** from the DMG. It checks the folder name, management 
 
 ## 图解与视频 / Guides and videos
 
-[品牌短片 / Product film](docs/Cyan-Copy-品牌短片-中英双语.mp4) · [视频教程 / Video tutorial](docs/Cyan-Copy-视频教程-中英双语.mp4) · [全部图解 / All visual guides](docs/images/)
+<a id="video-tutorial"></a>
 
-两支视频均可切换普通话与英语解说，使用插件的实际按钮图标。图解与视频演示序列版本管理；新版太阳的三击打包操作见上方「快速上手」。
+### 视频教程 / Video tutorial · 0:25
 
-Both videos include selectable Mandarin and English narration and show the actual panel icons. The guides cover sequence versioning; see **Quick start** above for Sun’s triple-click collection gesture.
+https://github.com/user-attachments/assets/e17ca4f6-b89d-4139-8250-a1476b105f18
+
+### 品牌短片 / Product film · 0:24
+
+https://github.com/user-attachments/assets/72f32ce7-2c39-44d6-9521-ec1894b27973
+
+点 ▶ 即可播放。两支原片均有普通话和英语解说；若网页播放器没有音轨选项，可下载 MP4 在本地切换。视频演示序列版本管理；太阳的三击打包操作见上方「快速上手」。
+
+Press ▶ to watch here. Both originals have Mandarin and English narration. If the web player has no audio-track selector, download the MP4 and switch tracks locally. For Sun’s triple-click media collection, see **Quick start** above.
+
+下载原片 / Download MP4: [教程 / Tutorial](https://github.com/CyanChung/CyanCopy/raw/refs/heads/main/docs/Cyan-Copy-视频教程-中英双语.mp4) · [短片 / Film](https://github.com/CyanChung/CyanCopy/raw/refs/heads/main/docs/Cyan-Copy-品牌短片-中英双语.mp4) · [全部图解 / Visual guides](docs/images/)
 
 ![三个按钮概览 / Three-button overview](docs/images/01-overview.png)
 
